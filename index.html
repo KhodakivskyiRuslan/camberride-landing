@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kemper Ride — лижі та сноуборди | Telegram</title>
+<meta name="description" content="Kemper Ride — лижі, сноуборди та спорядження. Нове й вживане. Актуальні позиції, ціни та підбір — у нашому Telegram-каналі.">
+<meta property="og:title" content="Kemper Ride — твоя зима починається тут">
+<meta property="og:description" content="Актуальне спорядження, ціни та підбір — в Telegram.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1478700485868-972b69dc3fc4?auto=format&fit=crop&w=1200&q=80">
+<style>
+/* ====== ЗМІННІ: фото й кольори міняються тут ====== */
+:root{
+  --black:#0a0a0a; --ink:#111; --g1:#1a1a1a; --g2:#2a2a2a; --g3:#8a8a8a; --g4:#bdbdbd; --g5:#ececec; --white:#fff;
+  --line:rgba(255,255,255,.14);
+  --img-hero:url('https://images.unsplash.com/photo-1478700485868-972b69dc3fc4?auto=format&fit=crop&w=2000&q=80');
+  --img-skier:url('https://images.unsplash.com/photo-1565992441121-4367c2967103?auto=format&fit=crop&w=1400&q=80');
+  --img-peaks:url('https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1400&q=80');
+  --img-glacier:url('https://images.unsplash.com/photo-1520208422220-d12a3c588e6c?auto=format&fit=crop&w=1400&q=80');
+  --img-forest:url('https://images.unsplash.com/photo-1548777123-e216912df7d8?auto=format&fit=crop&w=1400&q=80');
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:Inter,system-ui,-apple-system,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 26px;border-radius:999px;font-weight:800;font-size:14px;letter-spacing:.3px;transition:.2s;cursor:pointer}
+.btn svg{width:20px;height:20px;fill:currentColor}
+.btn-white{background:var(--white);color:var(--black)}
+.btn-white:hover{background:var(--g5);transform:translateY(-2px)}
+.btn-line{border:1px solid rgba(255,255,255,.45);color:var(--white)}
+.btn-line:hover{background:var(--white);color:var(--black)}
+.btn-black{background:var(--black);color:var(--white)}
+.btn-black:hover{background:var(--g2);transform:translateY(-2px)}
+.btn-lg{padding:20px 34px;font-size:16px}
+
+/* шапка */
+header{position:fixed;z-index:20;top:0;left:0;right:0;background:rgba(10,10,10,.55);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:20px;font-weight:900;letter-spacing:3px}.logo span{color:var(--g3)}
+.nav .btn{padding:11px 20px;font-size:13px}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:var(--img-hero) center/cover;filter:grayscale(1) contrast(1.1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.2) 100%),linear-gradient(0deg,var(--black) 0%,transparent 35%)}
+.hero .wrap{position:relative;z-index:1}
+.hero-content{max-width:680px;padding:120px 0 80px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:4px;color:var(--g4);text-transform:uppercase}
+h1{font-size:clamp(52px,9vw,104px);line-height:.95;letter-spacing:-3px;margin:22px 0;font-weight:900}
+h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--white)}
+.hero p{font-size:19px;color:var(--g4);max-width:500px;margin-bottom:34px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-meta{margin-top:50px;display:flex;gap:34px;flex-wrap:wrap;color:var(--g3);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.hero-meta b{display:block;color:var(--white);font-size:22px;letter-spacing:0;margin-bottom:2px}
+
+/* бігуча строка */
+.ticker{border-block:1px solid var(--line);overflow:hidden;background:var(--ink);white-space:nowrap}
+.ticker div{display:inline-block;padding:18px 0;animation:tick 28s linear infinite;font-weight:800;letter-spacing:4px;font-size:13px;color:var(--g3)}
+.ticker span{margin:0 26px;color:var(--white)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+section{padding:100px 0}
+.kicker{font-size:11px;font-weight:800;letter-spacing:3px;color:var(--g3);text-transform:uppercase}
+h2{font-size:clamp(32px,5vw,54px);line-height:1.04;letter-spacing:-1.5px;margin-top:12px;font-weight:900}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}
+.head p{color:var(--g3);max-width:380px}
+
+/* що в каналі */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{padding:30px;background:var(--g1);border:1px solid var(--line);border-radius:14px;transition:.25s}
+.card:hover{background:var(--g2);transform:translateY(-4px)}
+.card .n{font-size:12px;letter-spacing:3px;color:var(--g3)}
+.card h3{font-size:22px;margin:16px 0 8px}
+.card p{color:var(--g4);font-size:15px}
+
+/* фото-сітка */
+.photos{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:260px 260px;gap:12px}
+.ph{border-radius:14px;background-size:cover;background-position:center;filter:grayscale(1) contrast(1.08);transition:.4s;position:relative;overflow:hidden}
+.ph:hover{filter:grayscale(0) contrast(1.05)}
+.ph.big{grid-row:span 2}
+.ph.wide{grid-column:span 2}
+
+/* кроки */
+.dark{background:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;counter-reset:s}
+.step{border-top:1px solid var(--line);padding-top:22px}
+.step::before{counter-increment:s;content:"0" counter(s);font-size:44px;font-weight:900;color:var(--g2);display:block;margin-bottom:8px}
+.step h3{font-size:20px;margin-bottom:6px}.step p{color:var(--g3);font-size:15px}
+
+/* фінальний CTA */
+.cta{position:relative;overflow:hidden;background:var(--white);color:var(--black);border-radius:22px;padding:80px 50px;text-align:center}
+.cta::before{content:"";position:absolute;inset:0;background:var(--img-peaks) center/cover;filter:grayscale(1);opacity:.14}
+.cta>*{position:relative}
+.cta h2{max-width:700px;margin:12px auto 16px}
+.cta p{color:#444;max-width:480px;margin:0 auto 30px}
+.cta .kicker{color:#555}
+
+footer{padding:40px 0 100px;border-top:1px solid var(--line);color:var(--g3);font-size:13px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.foot a:hover{color:var(--white)}
+
+/* липка кнопка на мобільному */
+.sticky{display:none;position:fixed;z-index:30;left:14px;right:14px;bottom:14px}
+.sticky .btn{width:100%;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+
+/* поява при скролі */
+.rv{opacity:0;transform:translateY(24px);transition:.7s}.rv.in{opacity:1;transform:none}
+
+@media(max-width:800px){
+  section{padding:70px 0}
+  .head{display:block}.head p{margin-top:14px}
+  .cards,.steps{grid-template-columns:1fr}
+  .steps{gap:26px}
+  .photos{grid-template-columns:1fr 1fr;grid-template-rows:200px 200px 200px}
+  .ph.big{grid-row:span 1;grid-column:span 2}.ph.wide{grid-column:span 2}
+  .hero::before{background-position:62% center}
+  .hero-content{padding-top:100px}
+  .cta{padding:56px 24px}
+  .sticky{display:block}
+  .nav .btn{display:none}
+}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap nav">
+  <a class="logo" href="#">KEMPER<span>RIDE</span></a>
+  <a class="btn btn-white tg" href="https://t.me/kemperride" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Telegram</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap"><div class="hero-content">
+  <div class="eyebrow">Ride more. Worry less.</div>
+  <h1>ТВОЯ ЗИМА<br>ПОЧИНАЄТЬСЯ<br><em>В TELEGRAM.</em></h1>
+  <p>Лижі, сноуборди й спорядження — нове та перевірене вживане. Все актуальне, ціни й наявність — у нашому каналі.</p>
+  <div class="actions">
+    <a class="btn btn-white btn-lg tg" href="https://t.me/kemperride" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Перейти в канал</a>
+    <a class="btn btn-line btn-lg" href="#why">Що в каналі ↓</a>
+  </div>
+  <div class="hero-meta">
+    <div><b>Нове + б/в</b>Лижі та борди</div>
+    <div><b>Щодня</b>Нові позиції</div>
+    <div><b>1 клік</b>Написати нам</div>
+  </div>
+</div></div></section>
+
+<div class="ticker"><div>
+  <span>ЛИЖІ</span>•<span>СНОУБОРДИ</span>•<span>КРІПЛЕННЯ</span>•<span>ЧЕРЕВИКИ</span>•<span>ОДЯГ</span>•<span>СЕРВІС</span>•
+  <span>ЛИЖІ</span>•<span>СНОУБОРДИ</span>•<span>КРІПЛЕННЯ</span>•<span>ЧЕРЕВИКИ</span>•<span>ОДЯГ</span>•<span>СЕРВІС</span>•
+  <span>ЛИЖІ</span>•<span>СНОУБОРДИ</span>•<span>КРІПЛЕННЯ</span>•<span>ЧЕРЕВИКИ</span>•<span>ОДЯГ</span>•<span>СЕРВІС</span>•
+  <span>ЛИЖІ</span>•<span>СНОУБОРДИ</span>•<span>КРІПЛЕННЯ</span>•<span>ЧЕРЕВИКИ</span>•<span>ОДЯГ</span>•<span>СЕРВІС</span>•
+</div></div>
+
+<section id="why"><div class="wrap">
+  <div class="head rv"><div><div class="kicker">Навіщо підписуватись</div><h2>Все найкраще —<br>в одному каналі.</h2></div><p>Не потрібно шукати по сайтах. Підписався — і бачиш усе свіже першим.</p></div>
+  <div class="cards">
+    <div class="card rv"><div class="n">01</div><h3>Актуальний асортимент</h3><p>Нові надходження, фото, розміри та ціни — одразу, як тільки спорядження з’являється.</p></div>
+    <div class="card rv"><div class="n">02</div><h3>Швидкий підбір</h3><p>Напиши зріст, вагу й рівень катання — підкажемо, що саме підійде тобі.</p></div>
+    <div class="card rv"><div class="n">03</div><h3>Вигідні пропозиції</h3><p>Знижки, розпродажі та вживане в хорошому стані — спершу для підписників.</p></div>
+  </div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <div class="head rv"><div><div class="kicker">Атмосфера</div><h2>Спорядження. Гори. Рух.</h2></div><p>Для тих, хто не уявляє зиму без схилу.</p></div>
+  <div class="photos rv">
+    <div class="ph big" style="background-image:var(--img-skier)" role="img" aria-label="Лижник у стрибку"></div>
+    <div class="ph" style="background-image:var(--img-peaks)" role="img" aria-label="Гірські вершини"></div>
+    <div class="ph" style="background-image:var(--img-glacier)" role="img" aria-label="Група у горах"></div>
+    <div class="ph wide" style="background-image:var(--img-hero)" role="img" aria-label="Сноубордист у пудрі"></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head rv"><div><div class="kicker">Як це працює</div><h2>Три кроки до<br>твого спорядження.</h2></div></div>
+  <div class="steps">
+    <div class="step rv"><h3>Підписуйся</h3><p>Заходь у Telegram-канал і вмикай сповіщення.</p></div>
+    <div class="step rv"><h3>Обирай</h3><p>Дивись актуальні позиції, фото та ціни.</p></div>
+    <div class="step rv"><h3>Пиши нам</h3><p>Одне повідомлення — і ми все уточнимо та домовимось.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta rv">
+    <div class="kicker">Сезон уже тут</div>
+    <h2>Не пропусти нові надходження.</h2>
+    <p>Підписуйся на канал Kemper Ride — і будь першим, хто дізнається.</p>
+    <a class="btn btn-black btn-lg tg" href="https://t.me/kemperride" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Підписатися в Telegram</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap foot">
+  <a class="logo" href="#">KEMPER<span>RIDE</span></a>
+  <a class="tg" href="https://t.me/kemperride" target="_blank" rel="noopener">Telegram ↗</a>
+  <span>© 2026 Kemper Ride</span>
+</div></footer>
+
+<div class="sticky"><a class="btn btn-white btn-lg tg" href="https://t.me/kemperride" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Відкрити Telegram</a></div>
+
+<script>
+// Єдине місце, де міняється посилання на канал:
+const TG_URL = 'https://t.me/kemperride';
+document.querySelectorAll('a.tg').forEach(a => a.href = TG_URL);
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
