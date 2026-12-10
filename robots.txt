@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://khodakivskyiruslan.github.io/camberride-landing/sitemap.xml
+Sitemap: https://camberride.com.ua/sitemap.xml
